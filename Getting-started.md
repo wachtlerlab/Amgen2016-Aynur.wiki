@@ -139,6 +139,10 @@ python Test/SimulateAndPlotFitting.py -1
 
 This will simulate and plot (or only plot, if DATA/TRACES/fitName.plot.json exists) last fitting, stored in current file (see Specify current exp name)
 
+# Fitting results analysis
+
+
+
 # Current exp name (neuron)
 
 settings.json
