@@ -1,4 +1,4 @@
-## Dependencies
+# Dependencies
 
 brian 1.4.3
 
@@ -13,7 +13,7 @@ matplotlib
 
 seaborn
 
-## Installation
+# Installation
 1) First, clone this project. 
 
 2) Add project's directory to a PYTHONPATH environmental variable.
@@ -22,7 +22,7 @@ seaborn
 
 Now you can work!
 
-## Create project from original Nix files
+# Create project from original Nix files
 
 1) Run script Storage/OriginalsToProject.py with folder with original NIX Files and bestPars.json file.
 
@@ -45,7 +45,7 @@ There are two files: DATA/expIDs.json and DATA/settings.json
 2) settings.json has "expname" section with current neuron, used by some tools inside project.
 
 
-## Model fitting
+# Model fitting
 
 This project gives you several opportunities to work with model fittings, not thinking about how Brian Model Fitting Toolbox works inside.
 
@@ -129,7 +129,7 @@ For model fitting, all three options use all the GPUs available, by default.
 
 If pycuda is not installed properly, will use all the CPUs are available.
 
-## Simulation of fittings and plots
+# Simulation of fittings and plots
 
 You always can simulate and plot fitting separately. 
 
@@ -139,7 +139,7 @@ python Test/SimulateAndPlotFitting.py -1
 
 This will simulate and plot (or only plot, if DATA/TRACES/fitName.plot.json exists) last fitting, stored in current file (see Specify current exp name)
 
-## Current exp name (neuron)
+# Current exp name (neuron)
 
 settings.json
 <pre><code class='json'>
@@ -159,7 +159,7 @@ user@host:dir$ python Storage/SetCurrentExp.py -
 Set current expname  130313-4Rh  for project  /your_project_folder/DATA
 </code></pre>
 
-## Useful tools
+# Useful tools
 
 ### Test/PlotTrace.py
 
