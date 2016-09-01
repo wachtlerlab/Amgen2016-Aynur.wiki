@@ -145,19 +145,15 @@ settings.json
 You can change it both in file and using Test/SetCurrentExp.py script. Example of usage:
 
 <pre><code class='json'>
-
 user@host:dir$ python Storage/SetCurrentExp.py 130313-4Rh
 Set current expname  130313-4Rh  for project  /your_project_folder/DATA
 user@host:dir$ python Storage/SetCurrentExp.py +
 Set current expname  140917-1Al  for project  /your_project_folder/DATA
 user@host:dir$ python Storage/SetCurrentExp.py -
 Set current expname  130313-4Rh  for project  /your_project_folder/DATA
-
 </code></pre>
 
 ## Useful tools
-
-
 
 ### Test/PlotTrace.py
 
