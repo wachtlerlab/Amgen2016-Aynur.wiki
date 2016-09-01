@@ -141,7 +141,22 @@ This will simulate and plot (or only plot, if DATA/TRACES/fitName.plot.json exis
 
 # Fitting results analysis
 
+There is an opportunity to analyse data you have. All of analysis is going with the CSV table, that you can generate using Analysis/csvFromConf.py
 
+### Gamma function
+
+To calculate Gamma comarison function for each fitting in NIX files, you can use Analysis/NIXCalculateGamma.py. It will store Gamma value inside NIX File.
+
+### Generating CSV file from fitting results.
+
+<pre><code class='json'>
+python Analysis/csvFromConf.py fittings_folder configFile1 configFile2 ... configFileN
+</code></pre>
+Makes csv comparizon table for fittings, driven by configFile1...configFileN files. Script uses log files of fittings, so don't remove them! fitting_folder is foldeer, where NIX files storing fittings are located. You can type ":" instead of fittings_folder, so script will take NIX Files from  DATA/FITTING folder. 
+
+### Analysis of CSV file
+
+See Analysis/csvAnalysis.py script.
 
 # Current exp name (neuron)
 
