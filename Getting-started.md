@@ -123,6 +123,12 @@ It'll take inputs and outputs from files located in HOME/DATA/FITTING. Also, log
 
 !Important! Please, do not change code in Fitting/singleConfFitting.py during running tasks using confFitting, because it starts separate subprocess for each single model fitting, so it can run it not correctly.
 
+### Using GPUs
+
+For model fitting, all three options use all the GPUs available, by default. 
+
+If pycuda is not installed properly, will use all the CPUs are available.
+
 ## Simulation of fittings and plots
 
 You always can simulate and plot fitting separately. 
@@ -158,5 +164,3 @@ Set current expname  130313-4Rh  for project  /your_project_folder/DATA
 ### Test/PlotTrace.py
 
 Simple tool to look at inpus and outputs, stored in NIX file. It can list available inputs and outputs, plot them. Uses current NIX file.
-
-### 
