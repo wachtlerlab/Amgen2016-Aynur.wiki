@@ -36,17 +36,26 @@ This project gives you several opportunities to work with model fittings, not th
 
 ### BrianUtils.ModelFitter
 
-function FitSingleCompartmentalModel(NModel, input, output, popsize=10000, maxiter=100, method="RK", algorithm ="CMAES", algo_params = None, returninfo = True)
-returns Brian.modelfitting.modelfittingresults object.
-NModel - model instance (see BrianUtils.NeuronalModels)
-input - neo.AnalogSignal
-output - neo.SpikeTrain
+`function FitSingleCompartmentalModel(NModel, input, output, popsize=10000, maxiter=100, method="RK", algorithm ="CMAES", algo_params = None, returninfo = True)`
+
+`returns Brian.modelfitting.modelfittingresults object.`
+
+`NModel - model instance (see BrianUtils.NeuronalModels)`
+
+`input - neo.AnalogSignal`
+
+`output - neo.SpikeTrain`
 
 ### NixModelFitter
 
 Just example of usage:
+
 `from NixUtils import NixModelFitter as nmf`
+
 `from BrianUtils.NeuronalModel import GetModelById`
+
 `f = nmf.NixModelFitter(expname, dir=None, mode="w") #if dir is None, opens file from HOME/DATA/FITTING`
+
 `inits = getattr(GetModelById("adex"), "bursting_rebound") #we want to use predefined bursting_rebound initial point`
+
 `f.FitModel(model="adex", input="subthreshold-DuringAfterStimulus", output="Trial5-DuringAfterStimulus"`
