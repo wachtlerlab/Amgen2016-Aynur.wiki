@@ -51,13 +51,71 @@ This project gives you several opportunities to work with model fittings, not th
 Just example of usage:
 
 <pre><code class='python'>
-from NixUtils import NixModelFitter as nmf\n
+from NixUtils import NixModelFitter as nmf
 from BrianUtils.NeuronalModel import GetModelById
 f = nmf.NixModelFitter(expname, dir=None, mode="w") #if dir is None, opens file from HOME/DATA/FITTING
 inits = getattr(GetModelById("adex"), "bursting_rebound") #we want to use predefined bursting_rebound initial point
-f.FitModel(model="adex", input="subthreshold-DuringAfterStimulus", 
+optparams = ["a", "b", "gL", "C"]
+fitName = f.FitModel(model="adex", input="subthreshold-DuringAfterStimulus", 
     output = "Trial5-DuringAfterStimulus", #input and output names from NIX file
     inits = inits, maxiter = 1000, # runs model fitting algorithm for 1000 iterations
+    optparams = optparams, # parameters we want to fit
     duration=1250) #duration - float, in seconds. If None, then equal to input duration
+f.SimulateAndPlorFitting(fitName) # it will simulate model with the fitted parameters and plot (or save as png, you can specify it)
+# It always creates json file with simulated traces DATA/TRACES/*.plot.json
 </code></pre>
 
+### Fitting.confFitting
+
+python Fitting/confFitting.py path_to_config_file
+
+example of json config file:
+
+<pre><code class='json'>
+{
+  "tasks":[
+    {
+      "neurons":["130313-4Rh", "130322-1LY"],
+      "model":"adex",
+      "regimes":["bursting_rebound", "saddle_mixed"],
+      "input":"subthreshold-DuringAfterStimulus-e-7",
+      "output":"Trial17-DuringAfterStimulus",
+      "optparams":["b", "a", "sF", "Vr", "gL", "C", "Vt", "tau", "scaleFactor", "scaleFactor2"],
+      "iters":40000,
+      "duration":1.250
+    },
+    {
+      "neurons":["130605-2LY"],
+      "model":"adex",
+      "regimes":["mean_24_08_2016"],
+      "input":"subthreshold-DuringAfterStimulus-e-7",
+      "output":"Trial3-DuringAfterStimulus",
+      "optparams":["b", "a", "sF", "Vr", "gL", "C", "Vt", "tau", "scaleFactor", "scaleFactor2"],
+      "iters":60000,
+      "duration":1.250
+    }
+  ]
+}
+</code></pre>
+
+It'll take inputs and outputs from files located in HOME/DATA/FITTING. Also, log files are generated for each single model fitting (DATA/OUTPUT/*.log)
+
+!Important! Please, do not change code in Fitting/singleConfFitting.py during running tasks using confFitting, because it starts separate subprocess for each single model fitting, so it can run it not correctly.
+
+## Simulation of fittings and plots
+
+You always can simulate and plot fitting separately. 
+
+Instead of using NixModelFitter, you can use script Test/SimulateAndPlotFitting.py
+
+python Test/SimulateAndPlotFitting.py -1
+
+This will simulate and plot (or only plot, if DATA/TRACES/fitName.plot.json exists) last fitting, stored in current file (see Specify current exp name)
+
+## Useful tools
+
+### Test/PlotTrace.py
+
+Simple tool to look at inpus and outputs, stored in NIX file. It can list available inputs and outputs, plot them. Uses current NIX file.
+
+### 
