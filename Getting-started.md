@@ -1,5 +1,20 @@
 # Installation
 
+## Dependencies
+
+brian 1.4.3
+
+neo 0.4.0
+
+nixpy 
+[Commit from 29 June 2016] (https://github.com/G-Node/nixpy/tree/5d4d194545a0923cef132405b720925373c38860)
+
+pycuda (if you want to use GPU)
+
+matplotlib
+
+seaborn
+
 1) First, clone this project. 
 
 2) Add project's directory to a PYTHONPATH environmental variable.
