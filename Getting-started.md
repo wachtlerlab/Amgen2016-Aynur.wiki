@@ -26,7 +26,7 @@ Now you can work!
 
 1) Run script Storage/OriginalsToProject.py with folder with original NIX Files and bestPars.json file.
 
-python Storage/OriginalsToProject.py path_to_directory
+`python Storage/OriginalsToProject.py path_to_directory`
 
 2) bestPars.json should have inside "xData" section with times, "bestPars" section with Double Exponent parameters for each neuron. 
 
@@ -35,6 +35,15 @@ python Storage/OriginalsToProject.py path_to_directory
 4) Resulting NIX Files in folder HOME/DATA/FITTING/ will have some common inputs (subthreshold and derivative, BeforeStimulus, DuringStimulus, AfterStimulus, DuringAfterSimulus and also scaled versions (e-7)) and outputs (that are given by neoNIXIO.RawDataAnalyser function, but named internally as Trial0-BeforeStimulus, ... Trial0-DuringAfterStimulus e.t.c.)
 
 5) You can add custom inputs and outputs using ModelfittingIO object (see Inputs and Outputs).
+
+### Project configuration files
+
+There are two files: DATA/expIDs.json and DATA/settings.json
+
+1) expIDs.json has section "ids" with exp names (neurons), used in project.
+
+2) settings.json has "expname" section with current neuron, used by some tools inside project.
+
 
 ## Model fitting
 
@@ -124,7 +133,31 @@ python Test/SimulateAndPlotFitting.py -1
 
 This will simulate and plot (or only plot, if DATA/TRACES/fitName.plot.json exists) last fitting, stored in current file (see Specify current exp name)
 
+## Current exp name (neuron)
+
+settings.json
+<pre><code class='json'>
+{
+    "expname":"130322-1LY"
+}
+</code></pre>
+
+You can change it both in file and using Test/SetCurrentExp.py script. Example of usage:
+
+<pre><code class='json'>
+
+user@host:dir$ python Storage/SetCurrentExp.py 130313-4Rh
+Set current expname  130313-4Rh  for project  /your_project_folder/DATA
+user@host:dir$ python Storage/SetCurrentExp.py +
+Set current expname  140917-1Al  for project  /your_project_folder/DATA
+user@host:dir$ python Storage/SetCurrentExp.py -
+Set current expname  130313-4Rh  for project  /your_project_folder/DATA
+
+</code></pre>
+
 ## Useful tools
+
+
 
 ### Test/PlotTrace.py
 
