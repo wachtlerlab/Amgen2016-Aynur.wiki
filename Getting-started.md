@@ -50,11 +50,14 @@ This project gives you several opportunities to work with model fittings, not th
 
 Just example of usage:
 
-<pre><code class='haxe'>
+<pre><code class='python'>
 from NixUtils import NixModelFitter as nmf\n
 from BrianUtils.NeuronalModel import GetModelById
 f = nmf.NixModelFitter(expname, dir=None, mode="w") #if dir is None, opens file from HOME/DATA/FITTING
 inits = getattr(GetModelById("adex"), "bursting_rebound") #we want to use predefined bursting_rebound initial point
-f.FitModel(model="adex", input="subthreshold-DuringAfterStimulus", output="Trial5-DuringAfterStimulus"
+f.FitModel(model="adex", input="subthreshold-DuringAfterStimulus", 
+    output = "Trial5-DuringAfterStimulus", #input and output names from NIX file
+    inits = inits, maxiter = 1000, # runs model fitting algorithm for 1000 iterations
+    duration=1250) #duration - float, in seconds. If None, then equal to input duration
 </code></pre>
 
