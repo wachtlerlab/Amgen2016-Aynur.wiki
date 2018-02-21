@@ -3,7 +3,7 @@ numpy==1.11
 
 scipy==0.18.1
 
-brian==1.4.3
+brian>=1.4.3
 
 neo==0.4.0
 
