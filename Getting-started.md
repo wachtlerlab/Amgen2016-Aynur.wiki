@@ -9,6 +9,8 @@ neo==0.4.0
 
 playdoh
 
+sympy
+
 nixpy 
 [Commit from 29 June 2016] (https://github.com/G-Node/nixpy/tree/5d4d194545a0923cef132405b720925373c38860)
 
