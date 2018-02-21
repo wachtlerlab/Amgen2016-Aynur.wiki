@@ -13,7 +13,11 @@
 # Installation
 1) First, clone this project. 
 
-2) Add project's directory to a PYTHONPATH environmental variable.
+2) Create a new virtual environment. For example: `conda create -n aynur python=2.7 numpy==1.11 scipy==0.18.1 matplotlib sympy seaborn astropy`
+
+3) Activate the environment. For example: `conda activate aynur`
+
+4) Install this project as an editable package using `pip install -e <local path to this project>`
 
 3) Open file Storage/ProjectStructure.py and change HOME variable to value you wish (it means, where project folder will be created)
 
