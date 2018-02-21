@@ -1,7 +1,7 @@
 # Dependencies
 numpy==1.11
 
-scipy==1.18.1
+scipy==0.18.1
 
 brian==1.4.3
 
