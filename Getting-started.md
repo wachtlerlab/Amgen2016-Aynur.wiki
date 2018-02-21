@@ -1,24 +1,14 @@
-# Dependencies
-numpy==1.11
-
-scipy==0.18.1
-
-brian>=1.4.3
-
-neo==0.4.0
-
-playdoh
-
-sympy
-
-nixpy 
-[Commit from 29 June 2016] (https://github.com/G-Node/nixpy/tree/5d4d194545a0923cef132405b720925373c38860)
-
-pycuda (if you want to use GPU)
-
-matplotlib
-
-seaborn
+# Dependencies, in order of installation
+1. numpy==1.11
+2. scipy==0.18.1
+3. matplotlib
+4. sympy
+5. playdoh
+6. pycuda (if you want to use GPU)
+7. brian>=1.4.3
+8. neo==0.4.0
+9. nixpy [Commit from 29 June 2016] (https://github.com/G-Node/nixpy/tree/5d4d194545a0923cef132405b720925373c38860)
+10. seaborn
 
 # Installation
 1) First, clone this project. 
