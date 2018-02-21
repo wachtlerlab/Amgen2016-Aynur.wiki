@@ -1,8 +1,13 @@
 # Dependencies
+numpy==1.11
 
-brian 1.4.3
+scipy==1.18.1
 
-neo 0.4.0
+brian==1.4.3
+
+neo==0.4.0
+
+playdoh
 
 nixpy 
 [Commit from 29 June 2016] (https://github.com/G-Node/nixpy/tree/5d4d194545a0923cef132405b720925373c38860)
