@@ -21,6 +21,19 @@
 
 3) Open file Storage/ProjectStructure.py and change HOME variable to value you wish (it means, where project folder will be created)
 
+# Tests to ensure installation is usable
+
+Activate the environment above. For example: `conda activate aynur`
+## Test PyCuda (Skip if not using GPUs)
+1) Download Pycuda source using `git clone https://github.com/inducer/pycuda`
+2) Navigate into the test directory `cd pycuda/test`
+3) Check if PyCuda can access GPUs using `python -m pytest test_driver.py`. As of this writing, this test failed only on 5 tests and skipped 2. Some tests passing indicates that pycuda can access GPUs.
+
+## Test Brian Model Fitting
+1) Download Brian source code using `git clone https://github.com/brian-team/brian`
+2) Navigate into Modelfitting example folder: `cd brian/examples/modelfitting`
+3) Run a model fitting exmaple: `python modelfitting.py`. There might be some warnings, this should show some results, importantly "Iteration 1/3", "Iteration 2/3", "Iteration 3/3" and "Results....".
+
 Now you can work!
 
 # Create project from original Nix files
